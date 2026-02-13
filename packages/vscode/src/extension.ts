@@ -4,7 +4,7 @@ import { ProviderManager } from './providers/index.js';
 import { ToolRunner } from './tools/index.js';
 import { registerCommands } from './commands/index.js';
 import { registerChatParticipant } from './chat/index.js';
-import { registerSidebar } from './sidebar/index.js';
+import { registerSidebar, AsciiPetProvider } from './sidebar/index.js';
 import { createStatusBarItems } from './status/index.js';
 
 /**
@@ -37,6 +37,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     ...registerCommands(context, settings, toolRunner),
     ...registerChatParticipant(context, providers, toolRunner),
     ...registerSidebar(context, toolRunner),
+    vscode.window.registerWebviewViewProvider(AsciiPetProvider.viewType, new AsciiPetProvider(context)),
     ...createStatusBarItems(context),
   );
 
